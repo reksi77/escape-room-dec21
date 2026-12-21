@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tide Clock Room — an escape room where you raise the sea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>THE TIDE CLOCK ROOM</h1>
+      <p>Raise the sea. Float the key. Read the room. Escape before the storm takes the light.</p>
+    </div>
+    <div id="top-controls">
+      <div id="timer" title="Time in the room">00:00</div>
+      <button id="journal-btn" type="button">Journal</button>
+      <button id="hint-btn" type="button">Hint</button>
+      <button id="restart-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="room" width="1280" height="646" aria-label="The lighthouse keeper's room. Click objects to examine and use them."></canvas>
+
+    <div id="keypad" hidden>
+      <h2>LOCK 2 · KEYPAD</h2>
+      <div id="keypad-display">_ _ _ _</div>
+      <div id="keypad-grid"></div>
+      <p id="keypad-note">Four digits. The room already told you them.</p>
+      <button id="keypad-close" type="button">Step back</button>
+    </div>
+
+    <div id="journal" hidden>
+      <h2>KEEPER'S JOURNAL — what you know</h2>
+      <ul id="journal-list"></ul>
+      <button id="journal-close" type="button">Close journal</button>
+    </div>
+
+    <div id="win" hidden>
+      <h2>THE DOOR SWINGS OPEN</h2>
+      <p id="win-text">Salt air, gull cries, and the lamp still turning above you. You read the tide, the dead clock and the painted sky — and the room let you go.</p>
+      <p id="win-time"></p>
+      <button id="win-restart" type="button">Play again</button>
+    </div>
+  </div>
+
+  <div id="message" role="status">The door has three locks. The floor is wet, and something under the rug is not flat.</div>
+
+  <footer id="inventory-bar">
+    <span id="inventory-label">INVENTORY</span>
+    <div id="inventory"></div>
+    <span id="selected-label">Click an object in the room, or pick an item then click where to use it. Keys: H hint · J journal · R restart · 0-9 keypad</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

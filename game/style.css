@@ -1,0 +1,70 @@
+/* The Tide Clock Room — page chrome: storm-teal walls, brass fittings, lamp-amber text. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 700px at 50% 30%, #14313d 0%, #08161d 62%, #04090d 100%);
+  color: #f3e5c3;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+}
+#frame { width: 1280px; max-width: 100vw; box-shadow: 0 30px 90px rgba(0,0,0,.75); border: 1px solid #2c4a55; }
+#topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 8px 18px 7px; background: linear-gradient(#10262f, #0a1a21);
+  border-bottom: 2px solid #b98a3e;
+}
+#title-block h1 { font-size: 27px; letter-spacing: 4px; color: #ffd98a; text-shadow: 0 2px 10px rgba(255,180,60,.35); }
+#title-block p { font-size: 14.5px; font-style: italic; color: #b9d2d8; margin-top: 1px; }
+#top-controls { display: flex; align-items: center; gap: 9px; }
+#timer {
+  font-family: "Courier New", monospace; font-size: 22px; font-weight: bold; color: #9fe8d8;
+  background: #06141a; border: 1px solid #2c5a63; border-radius: 6px; padding: 4px 12px;
+}
+button {
+  font-family: inherit; font-size: 15px; cursor: pointer; color: #ffe9bb;
+  background: linear-gradient(#3d2c14, #241a0c); border: 1px solid #b98a3e; border-radius: 6px; padding: 7px 14px;
+}
+button:hover { background: linear-gradient(#57401c, #32230f); }
+#stage { position: relative; line-height: 0; }
+#room { width: 100%; height: auto; display: block; cursor: pointer; }
+#message {
+  padding: 9px 18px; font-size: 17.5px; min-height: 43px; line-height: 1.35;
+  background: linear-gradient(#0d2129, #08161d); color: #ffe9bb; border-top: 1px solid #2c4a55;
+}
+#inventory-bar {
+  display: flex; align-items: center; gap: 14px; padding: 9px 18px 11px;
+  background: linear-gradient(#241a0c, #150e05); border-top: 2px solid #b98a3e;
+}
+#inventory-label { letter-spacing: 3px; font-size: 14px; color: #ffd98a; }
+#inventory { display: flex; gap: 10px; }
+.slot {
+  width: 92px; height: 62px; border: 1px solid #6d5426; border-radius: 8px;
+  background: radial-gradient(70px 44px at 50% 38%, #2e2110, #170f05);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  cursor: pointer; color: #8d7a52; font-size: 12px; text-align: center; padding: 2px;
+}
+.slot .icon { font-size: 27px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,.7)); }
+.slot.filled { color: #ffe9bb; border-color: #b98a3e; }
+.slot.selected { outline: 2px solid #ffd98a; background: radial-gradient(70px 44px at 50% 38%, #57401c, #241a0c); }
+#selected-label { font-size: 13.5px; font-style: italic; color: #b9d2d8; flex: 1; text-align: right; }
+#keypad, #journal, #win {
+  position: absolute; line-height: 1.4; border: 2px solid #b98a3e; border-radius: 12px;
+  background: linear-gradient(160deg, rgba(16,34,42,.97), rgba(7,17,22,.97));
+  box-shadow: 0 18px 60px rgba(0,0,0,.8); padding: 18px 20px;
+}
+#keypad { right: 252px; top: 228px; width: 212px; padding: 13px 15px; text-align: center; }
+#keypad h2 { font-size: 17px; letter-spacing: 1px; white-space: nowrap; }
+#journal h2, #win h2 { font-size: 19px; letter-spacing: 2px; color: #ffd98a; margin-bottom: 10px; }
+#keypad-display {
+  font-family: "Courier New", monospace; font-size: 29px; letter-spacing: 8px; color: #9fe8d8;
+  background: #03100f; border: 1px inset #2c5a63; border-radius: 8px; padding: 6px 0 6px 8px; margin-bottom: 12px;
+}
+#keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+#keypad-grid button { font-size: 20px; padding: 6px 0; font-family: "Courier New", monospace; }
+#keypad-note { font-size: 13.5px; font-style: italic; color: #b9d2d8; margin-bottom: 10px; }
+#journal { left: 50%; top: 90px; transform: translateX(-50%); width: 560px; }
+#journal-list { margin: 4px 0 14px 22px; font-size: 16.5px; color: #f3e5c3; }
+#journal-list li { margin-bottom: 7px; }
+#win { left: 50%; top: 150px; transform: translateX(-50%); width: 600px; text-align: center; }
+#win p { font-size: 17px; margin-bottom: 12px; }
+#win-time { color: #9fe8d8; font-family: "Courier New", monospace; font-size: 20px; }
